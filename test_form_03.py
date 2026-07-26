@@ -56,8 +56,8 @@ def field_fills(driver, fullname, email, curr_addr, perm_addr):
     return result_box
 
 
-def test_fill_form_fields():
-    result_box = field_fills(fullname="Петров Петр Петрович", email="test@example.com",
+def test_fill_form_fields(driver):
+    result_box = field_fills(driver=driver, fullname="Петров Петр Петрович", email="test@example.com",
                              curr_addr="г. Москва, Пушкина 101", perm_addr="г. Москва, Комсомольский проспект 42")
 
     # Проверяем, что в блоке результата появился введенный текст
@@ -70,7 +70,7 @@ def test_fill_form_fields():
 def test_fill_form_fields_with_valid_values(params, driver):
     fullname, email, cur_addr, per_addr = params
 
-    result_box = field_fills(driver=driver, email=email, curr_addr=cur_addr, perm_addr=per_addr)
+    result_box = field_fills(driver=driver, fullname=fullname, email=email, curr_addr=cur_addr, perm_addr=per_addr)
 
     # Проверяем, что в блоке результата появился введенный текст
     assert [fullname, email, cur_addr, per_addr] in result_box.text
